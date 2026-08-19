@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirmar pedido | PastelArte</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pago.css">
+</head>
+
+<body>
+
+<header class="header">
+  <nav>
+    <a href="index.html" class="logo-container">
+      <img src="imagen/pastel-de-cumpleanos.png" alt="Logo PastelArte" class="logo-img">
+      <span class="logo-text">PastelArte</span>
+    </a>
+    <div class="links">
+      <a href="index.html" class="activo">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="personalizar.html">Personalizar</a>
+      <a href="sobre.html">Sobre Nosotros</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="admin.html" id="linkGestion" style="display:none;">⚙️ Gestión</a>
+      <a href="carrito.html" class="ver-carrito">🛒 Carrito</a>
+      <div class="user-menu" id="userMenu" style="display:none;">
+        <button id="btnUsuario">
+          👤 <span id="nombreUsuario"></span> ▼
+        </button>
+
+        <div class="dropdown" id="menuUsuario">
+          <a href="perfil.html">Mi perfil</a>
+          <a href="#" id="cerrarSesion">Cerrar sesión</a>
+        </div>
+      </div>
+      <a href="login.html" class="btn-login">Acceder</a>
+    </div>
+  </nav>
+</header>
+
+<main class="pago-page">
+  <div class="pago-encabezado">
+    <p class="pago-eyebrow">Último paso</p>
+    <h1>Confirma tu pedido</h1>
+    <p>El backend validará nuevamente productos, porciones y precios antes de registrar el pedido.</p>
+  </div>
+
+  <div class="checkout-layout">
+    <form class="formulario" id="formCheckout">
+      <fieldset class="datos-entrega">
+        <legend>Datos de entrega</legend>
+        <p class="ayuda-entrega">Confirma quién recibe y dónde debemos entregar. Estos datos se guardarán únicamente en este pedido.</p>
+        <div class="datos-entrega-grid">
+          <label for="nombreReceptor">Nombre de quien recibe
+            <input type="text" id="nombreReceptor" maxlength="120" autocomplete="name" required>
+          </label>
+          <label for="telefonoEntrega">Teléfono
+            <input type="tel" id="telefonoEntrega" maxlength="30" autocomplete="tel" required>
+          </label>
+          <label class="campo-ancho" for="direccionEntrega">Dirección
+            <input type="text" id="direccionEntrega" maxlength="255" autocomplete="street-address" required>
+          </label>
+          <label for="ciudadEntrega">Ciudad
+            <input type="text" id="ciudadEntrega" maxlength="100" autocomplete="address-level2" required>
+          </label>
+          <label for="barrioEntrega">Barrio o sector
+            <input type="text" id="barrioEntrega" maxlength="100" autocomplete="address-level3">
+          </label>
+          <label class="campo-ancho" for="observacionesEntrega">Observaciones (opcional)
+            <textarea id="observacionesEntrega" maxlength="500" rows="3" placeholder="Indicaciones de acceso o referencias para la entrega"></textarea>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Método de pago</legend>
+        <label class="metodo-pago">
+          <input type="radio" name="metodoPago" value="EFECTIVO" required>
+          <span><strong>Efectivo</strong><small>Pago contra entrega.</small></span>
+        </label>
+        <label class="metodo-pago">
+          <input type="radio" name="metodoPago" value="NEQUI" required>
+          <span><strong>Nequi</strong><small>Requiere comprobante para revisión.</small></span>
+        </label>
+      </fieldset>
+
+      <div id="camposNequi" class="campos-nequi" hidden>
+        <img src="imagen/nequi.png" alt="Identidad visual de Nequi">
+        <div>
+          <p>Realiza la transferencia al número informado por Pastelarte y adjunta el comprobante.</p>
+          <label for="referenciaPago">Referencia o número de transacción (opcional)</label>
+          <input type="text" id="referenciaPago" maxlength="255" autocomplete="off">
+          <label for="comprobante">Comprobante</label>
+          <input type="file" id="comprobante" accept="image/jpeg,image/png,image/webp">
+          <small>JPEG, PNG o WebP. Máximo 5 MB. Nunca se almacena como Base64.</small>
+        </div>
+      </div>
+
+      <section id="confirmacionPedido" class="confirmacion-pedido" hidden aria-live="polite">
+        <h2>Revisa antes de confirmar</h2>
+        <dl id="datosConfirmacion"></dl>
+        <p>El pedido todavía no ha sido creado.</p>
+        <div class="acciones-confirmacion">
+          <button type="button" id="btnEditarEntrega" class="btn-secundario">Editar datos</button>
+          <button type="button" id="btnCrearPedido" class="btn-pagar">Confirmar y crear pedido</button>
+        </div>
+      </section>
+
+      <button type="submit" id="btnConfirmarPedido" class="btn-pagar">Revisar pedido</button>
+      <p id="estadoCheckout" class="mensaje-formulario" hidden aria-live="polite"></p>
+    </form>
+
+    <aside id="resumenPago" class="resumen-pago" aria-live="polite"></aside>
+  </div>
+
+  <section id="resultadoPedido" class="resultado-pedido" hidden aria-live="polite"></section>
+  <a href="carrito.html" class="volver-carrito">Volver al carrito</a>
+</main>
+
+<footer>
+  <p>📍 Cali, Colombia | ☎️ 312 000 0000 | 💌 contacto@pastelarte.com</p>
+</footer>
+
+  <script type="module" src="js/config.js"></script>
+  <script type="module" src="js/utilidades.js"></script>
+  <script type="module" src="js/api.js"></script>
+  <script type="module" src="js/sesion.js"></script>
+  <script type="module" src="js/carrito.js"></script>
+  <script type="module" src="js/checkout.js"></script>
+  <script type="module" src="js/navegacion.js"></script>
+</body>
+
+</html>

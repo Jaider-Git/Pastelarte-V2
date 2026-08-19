@@ -1,0 +1,82 @@
+.pago-page { min-height: 72vh; padding: 64px 24px 80px; background: var(--cream); }
+.pago-encabezado { max-width: 720px; margin: 0 auto 36px; text-align: center; }
+.pago-eyebrow { margin-bottom: 7px; color: var(--berry); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.pago-encabezado h1 { color: var(--ink); font-family: var(--font-display); font-size: clamp(2.3rem, 5vw, 3.7rem); font-weight: 500; }
+.pago-encabezado > p:last-child { margin-top: 12px; color: var(--muted); line-height: 1.65; }
+
+.checkout-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; width: min(980px, 100%); margin: 0 auto; gap: 24px; align-items: start; }
+.formulario,
+.resumen-pago,
+.resultado-pedido { background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 30px rgba(92, 57, 49, 0.07); }
+.formulario { padding: 28px; }
+.formulario fieldset { display: grid; gap: 12px; padding: 0; border: 0; }
+.formulario fieldset + fieldset { margin-top: 28px; }
+.formulario legend { margin-bottom: 13px; color: var(--ink); font-family: var(--font-display); font-size: 1.5rem; }
+.ayuda-entrega { margin: -5px 0 3px; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+.datos-entrega-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.datos-entrega-grid label { display: grid; gap: 6px; color: var(--ink); font-size: 0.88rem; font-weight: 700; }
+.datos-entrega-grid .campo-ancho { grid-column: 1 / -1; }
+.datos-entrega-grid input,
+.datos-entrega-grid textarea { width: 100%; padding: 11px; color: var(--ink); background: #fffdfc; border: 1px solid #d9c1bb; border-radius: 8px; font: inherit; resize: vertical; }
+.datos-entrega-grid input:focus,
+.datos-entrega-grid textarea:focus { outline: 0; border-color: var(--berry); box-shadow: 0 0 0 3px rgba(216, 93, 130, 0.12); }
+.metodo-pago { display: flex; gap: 12px; padding: 15px; align-items: flex-start; color: var(--ink); border: 1px solid #e3ccc6; border-radius: 10px; cursor: pointer; }
+.metodo-pago:has(input:checked) { background: #fff5f6; border-color: var(--berry); }
+.metodo-pago input { margin-top: 4px; accent-color: var(--berry); }
+.metodo-pago span { display: grid; gap: 3px; }
+.metodo-pago small { color: var(--muted); }
+
+.campos-nequi { display: grid; grid-template-columns: 100px 1fr; gap: 18px; margin-top: 22px; padding: 18px; background: #faf5ff; border-radius: 11px; }
+.campos-nequi[hidden] { display: none; }
+.campos-nequi > img { width: 100px; height: 100px; border-radius: 10px; object-fit: contain; background: #fff; }
+.campos-nequi p { margin-bottom: 13px; color: #644f69; line-height: 1.5; }
+.campos-nequi label { display: block; margin-top: 12px; color: #513d56; font-size: 0.88rem; font-weight: 700; }
+.campos-nequi input { width: 100%; margin-top: 6px; padding: 11px; color: var(--ink); background: #fff; border: 1px solid #cebcd2; border-radius: 8px; font: inherit; }
+.campos-nequi small { display: block; margin-top: 7px; color: #78657c; line-height: 1.4; }
+
+.btn-pagar { width: 100%; margin-top: 24px; padding: 13px 20px; color: #fff; background: var(--berry); border: 1px solid var(--berry); border-radius: 9px; cursor: pointer; font: inherit; font-weight: 800; }
+.btn-pagar:hover { background: #bd456b; }
+.btn-pagar:disabled { cursor: not-allowed; opacity: 0.55; }
+.confirmacion-pedido { margin-top: 24px; padding: 20px; color: var(--ink); background: #fff8f8; border: 1px solid #e7cbd0; border-radius: 11px; }
+.confirmacion-pedido[hidden] { display: none; }
+.confirmacion-pedido h2 { margin-bottom: 13px; color: var(--ink); font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; }
+.confirmacion-pedido dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; font-size: 0.9rem; }
+.confirmacion-pedido dt { font-weight: 700; }
+.confirmacion-pedido dd { min-width: 0; overflow-wrap: anywhere; }
+.confirmacion-pedido > p { margin-top: 13px; color: var(--muted); font-size: 0.85rem; }
+.acciones-confirmacion { display: flex; margin-top: 15px; gap: 10px; justify-content: flex-end; }
+.acciones-confirmacion .btn-pagar { width: auto; margin-top: 0; }
+.btn-secundario { padding: 11px 16px; color: var(--berry-dark); background: #fff; border: 1px solid #d8aeb8; border-radius: 9px; cursor: pointer; font: inherit; font-weight: 700; }
+.mensaje-formulario { margin-top: 13px; font-size: 0.9rem; line-height: 1.5; }
+.mensaje-formulario--info { color: #725950; }
+.mensaje-formulario--success { color: #326b45; }
+.mensaje-formulario--error { color: #983b4c; }
+
+.resumen-pago { display: grid; gap: 8px; padding: 24px; color: var(--muted); }
+.resumen-pago strong { color: var(--berry); font-size: 1.65rem; }
+.resumen-pago small { line-height: 1.5; }
+.resultado-pedido { width: min(980px, 100%); margin: 24px auto 0; padding: 25px; color: var(--ink); }
+.resultado-pedido h2 { margin-bottom: 10px; color: var(--ink); font-family: var(--font-display); font-weight: 500; }
+.resultado-pedido p { margin: 5px 0; }
+.resultado-pedido strong { display: block; margin-top: 12px; color: var(--berry); font-size: 1.2rem; }
+.volver-carrito { display: block; width: max-content; margin: 24px auto 0; color: var(--berry-dark); font-weight: 700; }
+.contador-carrito { display: inline-grid; min-width: 20px; height: 20px; padding: 0 5px; place-items: center; color: #fff; background: var(--berry); border-radius: 50%; font-size: 0.72rem; }
+
+@media (max-width: 850px) {
+  .checkout-layout { grid-template-columns: 1fr; }
+  .resumen-pago { grid-row: 1; }
+}
+
+@media (max-width: 560px) {
+  .pago-page { padding: 42px 14px 60px; }
+  .formulario { padding: 18px 15px; }
+  .campos-nequi { grid-template-columns: 1fr; }
+  .campos-nequi > img { width: 78px; height: 78px; }
+  .datos-entrega-grid { grid-template-columns: 1fr; }
+  .datos-entrega-grid .campo-ancho { grid-column: auto; }
+  .confirmacion-pedido dl { grid-template-columns: 1fr; gap: 2px; }
+  .confirmacion-pedido dd { margin-bottom: 7px; }
+  .acciones-confirmacion { flex-direction: column; }
+  .acciones-confirmacion .btn-pagar,
+  .acciones-confirmacion .btn-secundario { width: 100%; }
+}

@@ -1,0 +1,69 @@
+.carrito {
+  min-height: 72vh;
+  padding: 64px 24px 80px;
+  background: var(--cream);
+}
+
+.carrito-encabezado { max-width: 760px; margin: 0 auto 36px; text-align: center; }
+.carrito-eyebrow { margin-bottom: 7px; color: var(--berry); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.carrito h1 { color: var(--ink); font-family: var(--font-display); font-size: clamp(2.3rem, 5vw, 3.7rem); font-weight: 500; }
+.carrito-encabezado > p:last-child { margin-top: 12px; color: var(--muted); line-height: 1.65; }
+
+#carrito-contenido { width: min(1040px, 100%); margin: 0 auto; }
+.lista-carrito { display: grid; gap: 18px; }
+.item-carrito {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr) auto;
+  gap: 22px;
+  align-items: center;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(92, 57, 49, 0.07);
+}
+.item-carrito > img { width: 130px; height: 130px; border-radius: 10px; object-fit: cover; background: #f8ece9; }
+.item-carrito .info { min-width: 0; text-align: left; }
+.item-carrito .info h2 { margin-bottom: 8px; color: var(--ink); font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; }
+.item-carrito .info p { margin: 4px 0; color: var(--muted); line-height: 1.45; overflow-wrap: anywhere; }
+.detalle-personalizacion { margin-top: 12px; padding: 12px 14px; background: var(--rose-soft); border-left: 3px solid #dc7896; }
+.detalle-personalizacion h3 { margin-bottom: 5px; color: var(--berry-dark); font-size: 0.92rem; }
+
+.controles-linea { display: grid; min-width: 145px; gap: 10px; justify-items: end; }
+.controles-linea label { color: var(--muted); font-size: 0.82rem; font-weight: 700; }
+.controles-linea input { display: block; width: 75px; margin-top: 5px; padding: 8px; border: 1px solid #dbc4be; border-radius: 8px; font: inherit; }
+.subtotal-linea { color: var(--ink); font-size: 1.05rem; font-weight: 800; }
+.btn-quitar-item { padding: 7px 10px; color: #9a3f51; background: transparent; border: 1px solid #ddb9c0; border-radius: 7px; cursor: pointer; font: inherit; }
+.btn-quitar-item:hover { background: #fff0f2; }
+
+.resumen-carrito { display: flex; max-width: 440px; margin: 24px 0 0 auto; padding: 22px 24px; align-items: center; justify-content: space-between; color: var(--ink); background: var(--rose-soft); border-radius: 12px; }
+.resumen-carrito strong { color: var(--berry); font-size: 1.35rem; }
+.carrito-vacio { padding: 58px 24px; color: var(--muted); background: #fff; border: 1px solid var(--line); border-radius: 14px; text-align: center; }
+.carrito-vacio h2 { margin-bottom: 9px; color: var(--ink); font-family: var(--font-display); font-weight: 500; }
+
+.acciones-carrito { display: flex; width: min(1040px, 100%); margin: 28px auto 0; gap: 12px; justify-content: flex-end; }
+.btn-vaciar,
+.btn-volver { padding: 11px 20px; border-radius: 8px; cursor: pointer; font: inherit; font-weight: 700; text-decoration: none; }
+.btn-vaciar { color: #9a3f51; background: #fff; border: 1px solid #ddb9c0; }
+.btn-volver { color: var(--berry-dark); background: #fff; border: 1px solid #ddb9c0; }
+.btn-checkout { padding: 11px 20px; color: #fff; background: var(--berry); border: 1px solid var(--berry); border-radius: 8px; font-weight: 700; text-decoration: none; }
+.contador-carrito { display: inline-grid; min-width: 20px; height: 20px; padding: 0 5px; place-items: center; color: #fff; background: var(--berry); border-radius: 50%; font-size: 0.72rem; }
+
+@media (max-width: 760px) {
+  .item-carrito { grid-template-columns: 92px 1fr; gap: 15px; align-items: start; }
+  .item-carrito > img { width: 92px; height: 92px; }
+  .controles-linea { grid-column: 1 / -1; width: 100%; grid-template-columns: 1fr auto auto; align-items: end; justify-items: start; }
+  .subtotal-linea { justify-self: end; }
+}
+
+@media (max-width: 520px) {
+  .carrito { padding: 42px 14px 60px; }
+  .item-carrito { grid-template-columns: 74px minmax(0, 1fr); padding: 14px; }
+  .item-carrito > img { width: 74px; height: 74px; }
+  .controles-linea { grid-template-columns: 1fr auto; }
+  .subtotal-linea { grid-column: 2; grid-row: 1; }
+  .btn-quitar-item { grid-column: 1 / -1; width: 100%; }
+  .resumen-carrito { padding: 18px; }
+  .acciones-carrito { flex-direction: column-reverse; }
+  .acciones-carrito > * { width: 100%; text-align: center; }
+}

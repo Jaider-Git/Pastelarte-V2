@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PastelArte - Inicio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <nav>
+      <a href="index.html" class="logo-container">
+        <img src="imagen/pastel-de-cumpleanos.png" alt="Logo PastelArte" class="logo-img">
+        <span class="logo-text">PastelArte</span>
+      </a>
+      <div class="links">
+        <a href="index.html" class="activo">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="personalizar.html">Personalizar</a>
+        <a href="sobre.html">Sobre Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="admin.html" id="linkGestion" style="display:none;">⚙️ Gestión</a>
+        <a href="carrito.html" class="ver-carrito">🛒 Carrito</a>
+
+        <div class="user-menu" id="userMenu" style="display:none;">
+          <button id="btnUsuario">
+            👤 <span id="nombreUsuario"></span> ▼
+          </button>
+
+          <div class="dropdown" id="menuUsuario">
+
+            <a href="perfil.html">
+              Mi perfil
+            </a>
+
+            <a href="#" id="cerrarSesion">
+              Cerrar sesión
+            </a>
+
+          </div>
+        </div>
+
+        <a href="login.html" class="btn-login">Acceder</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero home-hero">
+    <div class="hero-text">
+      <h1>Pasteles hechos con arte <span>para celebrar contigo</span></h1>
+      <p>Repostería artesanal, sabores honestos y diseños que vuelven especial cada encuentro.</p>
+      <div class="hero-acciones">
+        <a href="catalogo.html" class="btn-primary">Ver catálogo</a>
+        <a href="personalizar.html" class="btn-secondary">Personaliza el tuyo</a>
+      </div>
+    </div>
+
+    <div class="hero-img">
+      <img src="imagen/torta_de_fresa-removebg-preview.png" alt="Nuestra deliciosa Torta de Fresa">
+    </div>
+    <div class="hero-bg"></div>
+  </section>
+
+  <section class="home-personaliza">
+    <div class="home-personaliza-imagen">
+      <img src="imagen/personalizados/personal1-removebg-preview.png" alt="Pastel personalizado elaborado por PastelArte">
+    </div>
+    <div class="home-personaliza-contenido">
+      <p class="eyebrow">Hecho para tu celebración</p>
+      <h2>Un pastel tan único como la ocasión</h2>
+      <p>Elige el sabor, la porción y el estilo de decoración. Nosotros cuidamos cada detalle y el precio final siempre lo confirma nuestro sistema.</p>
+      <a href="personalizar.html" class="btn-primary">Crear mi pastel</a>
+    </div>
+  </section>
+
+  <section class="destacados">
+    <h2>Nuestros productos destacados</h2>
+    <p class="sub">Una selección especial de nuestras delicias más populares</p>
+
+    <div class="cards">
+      <div class="card">
+        <img src="imagen/Adicionales/EMPACADO-TRADICIONAL.jpg" alt="Postres Tres Leche">
+        <h3>Postres Tres Leche</h3>
+        <p>Suave, cremoso y perfecto para cualquier ocasión.</p>
+        <a href="adicionales.html" class="btn-secondary">Lo quiero</a>
+      </div>
+
+      <div class="card">
+        <img src="imagen/torta de fresa.png" alt="Torta de Fresa">
+        <h3>Torta de Fresa</h3>
+        <p>Bizcocho aireado con crema y fresas naturales.</p>
+        <a href="pasteles.html" class="btn-secondary">Lo quiero</a>
+      </div>
+
+      <div class="card">
+        <img src="imagen/CeroAzucar/Cero-Azucar-Vainilla-con-Coco.jpg" alt="Vainilla Coco">
+        <h3>Vainilla Coco</h3>
+        <p>Esponjoso bizcocho de vainilla con toque tropical de Coco.</p>
+        <a href="ceroazucar.html" class="btn-secondary">Lo quiero</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <h2>¿Por qué elegir PastelArte?</h2>
+    <div class="why-grid">
+      <div class="why-item">
+        <h3>Ingredientes Premium</h3>
+        <p>Seleccionamos los mejores insumos para garantizar sabores superiores.</p>
+      </div>
+      <div class="why-item">
+        <h3>Diseños Exclusivos</h3>
+        <p>Pasteles únicos con acabados profesionales hechos a mano.</p>
+      </div>
+      <div class="why-item">
+        <h3>Personalización Total</h3>
+        <p>Tu pastel, tu estilo. Creamos lo que imaginas.</p>
+      </div>
+      <div class="why-item">
+        <h3>Entrega Segura</h3>
+        <p>Empaque especializado para que llegue perfecto a tu mesa.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sobre">
+    <div class="sobre-content">
+      <h2>Sobre Nosotros</h2>
+      <p>En <strong>PastelArte</strong>, combinamos creatividad, pasión y técnica profesional para crear postres que no solo se ven increíbles, sino que también deleitan a cada bocado.</p>
+      <a href="sobre.html" class="btn-secondary">Conoce nuestra historia</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>📍 Cali, Colombia | ☎️ 312 000 0000 | 💌 contacto@pastelarte.com</p>
+    <p>© 2025 PastelArte - Todos los derechos reservados</p>
+  </footer>
+
+  <script type="module" src="js/config.js"></script>
+  <script type="module" src="js/utilidades.js"></script>
+  <script type="module" src="js/api.js"></script>
+  <script type="module" src="js/sesion.js"></script>
+  <script type="module" src="js/navegacion.js"></script>
+</body>
+</html>
