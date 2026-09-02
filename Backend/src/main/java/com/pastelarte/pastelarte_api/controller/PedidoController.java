@@ -25,6 +25,19 @@ public class PedidoController {
     @GetMapping("/mis-pedidos")
     public List<PedidoResponseDTO> misPedidos() { return pedidoService.misPedidos(); }
 
+    @GetMapping("/mis-pedidos/ocultos")
+    public List<PedidoResponseDTO> misPedidosOcultos() { return pedidoService.misPedidosOcultos(); }
+
+    @PatchMapping("/{id}/ocultar")
+    public PedidoResponseDTO ocultar(@PathVariable Integer id) {
+        return pedidoService.cambiarVisibilidadPropia(id, true);
+    }
+
+    @PatchMapping("/{id}/mostrar")
+    public PedidoResponseDTO mostrar(@PathVariable Integer id) {
+        return pedidoService.cambiarVisibilidadPropia(id, false);
+    }
+
     @GetMapping("/{id}")
     public PedidoResponseDTO buscar(@PathVariable Integer id, Authentication authentication) {
         boolean admin = authentication.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));

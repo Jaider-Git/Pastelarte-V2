@@ -47,6 +47,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/productos/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/mensajes-contacto").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/pedidos/mis-pedidos", "/api/pedidos/mis-pedidos/ocultos").hasRole("CLIENTE")
+                        .requestMatchers(HttpMethod.PATCH, "/api/pedidos/*/ocultar", "/api/pedidos/*/mostrar").hasRole("CLIENTE")
                         .requestMatchers("/api/usuarios/**", "/api/pedidos/**", "/api/pagos/**").authenticated()
                         .anyRequest().authenticated()
                 )

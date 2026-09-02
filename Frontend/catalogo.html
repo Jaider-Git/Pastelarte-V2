@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PastelArte - Catálogo</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/catalogo.css">
+</head>
+
+<body>
+  <header class="header">
+
+    <nav>
+      <a href="index.html" class="logo-container">
+        <img src="imagen/pastel-de-cumpleanos.png" alt="Logo PastelArte" class="logo-img">
+        <span class="logo-text">PastelArte</span>
+      </a>
+      <div class="links">
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html" class="activo">Catálogo</a>
+        <a href="personalizar.html">Personalizar</a>
+        <a href="sobre.html">Sobre Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="admin.html" id="linkGestion" style="display:none;">⚙️ Gestión</a>
+        <a href="carrito.html" class="ver-carrito">🛒 Carrito</a>
+        <div class="user-menu" id="userMenu" style="display:none;">
+          <button id="btnUsuario">
+            👤 <span id="nombreUsuario"></span> ▼
+          </button>
+
+          <div class="dropdown" id="menuUsuario">
+
+            <a href="perfil.html">
+              Mi perfil
+            </a>
+
+            <a href="#" id="cerrarSesion">
+              Cerrar sesión
+            </a>
+
+          </div>
+        </div>
+        <a href="login.html" class="btn-login">Acceder</a>
+      </div>
+    </nav>
+  </header>
+  <section class="catalogo">
+    <div class="catalogo-encabezado">
+      <h1>Nuestro catálogo</h1>
+      <p>Explora nuestras recetas artesanales por categoría o descubre todos los productos disponibles.</p>
+    </div>
+
+    <div class="categorias-grid" aria-label="Categorías del catálogo">
+      <a href="pasteles.html" class="categoria-card">
+        <img src="imagen/catalogo/PortadaPudines.jpg" alt="Selección de pasteles">
+        <h2>Pasteles</h2>
+      </a>
+      <a href="postres.html" class="categoria-card">
+        <img src="imagen/catalogo/PortadaPostres.jpg" alt="Selección de postres">
+        <h2>Postres</h2>
+      </a>
+      <a href="ceroazucar.html" class="categoria-card">
+        <img src="imagen/catalogo/PortadaCeroAzucar.jpg" alt="Selección sin azúcar">
+        <h2>Cero azúcar</h2>
+      </a>
+      <a href="adicionales.html" class="categoria-card">
+        <img src="imagen/Adicionales/Napoleon.jpg" alt="Selección de productos adicionales">
+        <h2>Adicionales</h2>
+      </a>
+    </div>
+
+    <h2 class="catalogo-subtitulo">Todos nuestros productos</h2>
+    <div class="productos" id="contenedor-productos" data-catalogo aria-live="polite">
+      <div class="estado-catalogo estado-catalogo--cargando" role="status"><p>Cargando productos…</p></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>📍 Cali, Colombia | ☎️ 312 000 0000 | 💌 contacto@pastelarte.com</p>
+  </footer>
+
+  <script type="module" src="js/config.js"></script>
+  <script type="module" src="js/utilidades.js"></script>
+  <script type="module" src="js/api.js"></script>
+  <script type="module" src="js/sesion.js"></script>
+  <script type="module" src="js/carrito.js"></script>
+  <script type="module" src="js/catalogo-dinamico.js"></script>
+  <script type="module" src="js/navegacion.js"></script>
+</body>
+
+</html>

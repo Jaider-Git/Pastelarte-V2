@@ -23,6 +23,8 @@ public class Pedido {
     private EstadoPedido estado;
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal total;
+    @Column(name = "oculto_cliente", nullable = false)
+    private boolean ocultoCliente = false;
     @Column(name = "nombre_receptor", nullable = false, length = 120)
     private String nombreReceptor;
     @Column(name = "telefono_entrega", nullable = false, length = 30)

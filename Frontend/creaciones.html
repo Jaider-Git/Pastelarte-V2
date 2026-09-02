@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Inspírate con una selección de pasteles personalizados creados para celebraciones especiales.">
+  <title>Creaciones de nuestros clientes | PastelArte</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/creaciones.css">
+</head>
+<body>
+  <header class="header">
+    <nav>
+      <a href="index.html" class="logo-container">
+        <img src="imagen/pastel-de-cumpleanos.png" alt="Logo PastelArte" class="logo-img">
+        <span class="logo-text">PastelArte</span>
+      </a>
+      <div class="links">
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="personalizar.html">Personalizar</a>
+        <a href="creaciones.html">Creaciones</a>
+        <a href="sobre.html">Sobre Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="admin.html" id="linkGestion" style="display:none;">⚙️ Gestión</a>
+        <a href="carrito.html" class="ver-carrito">🛒 Carrito</a>
+        <div class="user-menu" id="userMenu" style="display:none;">
+          <button id="btnUsuario">👤 <span id="nombreUsuario"></span> ▼</button>
+          <div class="dropdown" id="menuUsuario">
+            <a href="perfil.html">Mi perfil</a>
+            <a href="#" id="cerrarSesion">Cerrar sesión</a>
+          </div>
+        </div>
+        <a href="login.html" class="btn-login">Acceder</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="creaciones-hero" aria-labelledby="tituloCreaciones">
+      <div class="creaciones-hero-texto">
+        <p class="eyebrow">Ideas hechas a mano</p>
+        <h1 id="tituloCreaciones">Creaciones de nuestros clientes</h1>
+        <p>Una selección de diseños personalizados que transformaron una idea especial en el centro de una celebración.</p>
+        <a href="personalizar.html" class="btn-primary">Personalizar mi pastel</a>
+      </div>
+      <div class="creaciones-hero-imagen" aria-hidden="true">
+        <img src="imagen/personalizados/personal1-removebg-preview.png" alt="">
+      </div>
+    </section>
+
+    <section class="galeria-creaciones" aria-labelledby="tituloGaleria">
+      <header class="galeria-encabezado">
+        <div>
+          <p class="eyebrow">Inspiración PastelArte</p>
+          <h2 id="tituloGaleria">Cada celebración cuenta una historia</h2>
+        </div>
+        <p>Explora colores, texturas y estilos que pueden ayudarte a imaginar tu próxima creación.</p>
+      </header>
+
+      <div class="galeria-grid">
+        <figure class="creacion creacion--ancha">
+          <img src="imagen/personalizados/personal4.png" alt="Pastel azul de celebración con temática de dinosaurio" loading="lazy">
+          <figcaption><strong>Una idea convertida en pastel</strong><span>Temáticas divertidas con una composición limpia y memorable.</span></figcaption>
+        </figure>
+        <figure class="creacion">
+          <img src="imagen/personalizados/personal3.png" alt="Pastel blanco con decoración floral en crema" loading="lazy">
+          <figcaption><strong>Detalles artesanales</strong><span>Flores delicadas para una celebración elegante.</span></figcaption>
+        </figure>
+        <figure class="creacion creacion--ancha">
+          <img src="imagen/personalizados/personal5.png" alt="Pastel de chocolate decorado con frutos rojos" loading="lazy">
+          <figcaption><strong>Sabores que también inspiran</strong><span>Chocolate, fruta y una presentación protagonista.</span></figcaption>
+        </figure>
+        <figure class="creacion">
+          <img src="imagen/personalizados/image-removebg-preview.png" alt="Pastel personalizado con temática de videojuegos" loading="lazy">
+          <figcaption><strong>Hecho para sus gustos</strong><span>Un diseño que lleva la personalidad del homenajeado.</span></figcaption>
+        </figure>
+        <figure class="creacion creacion--completa">
+          <img src="imagen/personalizados/personal6.png" alt="Pastel de graduación con mensaje personalizado" loading="lazy">
+          <figcaption><strong>Momentos que merecen celebrarse</strong><span>Mensajes únicos para logros inolvidables.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Contenido editorial estático de demostración. No proviene de usuarios ni de una API. -->
+    <section class="testimonios-creaciones" data-contenido-estatico="demostracion" aria-labelledby="tituloTestimonios">
+      <header class="testimonios-encabezado">
+        <h2 id="tituloTestimonios">Detalles que hacen especial cada pedido</h2>
+        <p>Cada pedido deja un recuerdo, y cada celebración una historia para compartir.</p>
+      </header>
+      <div class="testimonios-grid">
+        <blockquote class="testimonio" data-testimonio-estatico>
+          <div class="testimonio-estrellas" aria-label="5 de 5 estrellas"><span aria-hidden="true">★★★★★</span></div>
+          <p>“El sabor de vainilla estaba muy suave y el relleno tenía el punto justo de dulce.”</p>
+          <div class="testimonio-autor"><cite>Laura Méndez</cite></div>
+        </blockquote>
+        <blockquote class="testimonio" data-testimonio-estatico>
+          <div class="testimonio-estrellas" aria-label="5 de 5 estrellas"><span aria-hidden="true">★★★★★</span></div>
+          <p>“La decoración quedó muy parecida a la idea que envié y se veía cuidada en cada detalle.”</p>
+          <div class="testimonio-autor"><cite>Camila Ríos</cite></div>
+        </blockquote>
+        <blockquote class="testimonio" data-testimonio-estatico>
+          <div class="testimonio-estrellas" aria-label="4 de 5 estrellas"><span aria-hidden="true">★★★★☆</span></div>
+          <p>“Recibimos el pastel a la hora acordada y llegó bien protegido para la celebración.”</p>
+          <div class="testimonio-autor"><cite>Andrés Pardo</cite></div>
+        </blockquote>
+        <blockquote class="testimonio" data-testimonio-estatico>
+          <div class="testimonio-estrellas" aria-label="5 de 5 estrellas"><span aria-hidden="true">★★★★★</span></div>
+          <p>“Me orientaron con el tamaño y los colores sin complicar el proceso de personalización.”</p>
+          <div class="testimonio-autor"><cite>Valentina Cruz</cite></div>
+        </blockquote>
+        <blockquote class="testimonio" data-testimonio-estatico>
+          <div class="testimonio-estrellas" aria-label="4 de 5 estrellas"><span aria-hidden="true">★★★★☆</span></div>
+          <p>“La presentación fue bonita y la atención durante el pedido se sintió cercana y clara.”</p>
+          <div class="testimonio-autor"><cite>Diana Salazar</cite></div>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="creaciones-cta" aria-labelledby="tituloCtaCreaciones">
+      <div>
+        <p class="eyebrow">Tu idea es el comienzo</p>
+        <h2 id="tituloCtaCreaciones">¿Tienes una idea especial? Diseñemos tu pastel.</h2>
+        <p>Cuéntanos el sabor, la ocasión y el estilo que imaginas. Personaliza cada detalle desde nuestra experiencia guiada.</p>
+      </div>
+      <a href="personalizar.html" class="btn-primary">Personalizar mi pastel</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>📍 Cali, Colombia | ☎️ 312 000 0000 | 💌 contacto@pastelarte.com</p>
+    <p>© 2025 PastelArte - Todos los derechos reservados</p>
+  </footer>
+
+  <script type="module" src="js/config.js"></script>
+  <script type="module" src="js/utilidades.js"></script>
+  <script type="module" src="js/api.js"></script>
+  <script type="module" src="js/sesion.js"></script>
+  <script type="module" src="js/navegacion.js"></script>
+</body>
+</html>

@@ -18,7 +18,24 @@ public class PedidoService {
 
     @Transactional(readOnly = true)
     public List<PedidoResponseDTO> misPedidos() {
-        return pedidoRepository.findByUsuario_IdUsuario(usuarioActualService.obtener().getIdUsuario()).stream().map(this::aResponse).toList();
+        return pedidoRepository.findByUsuario_IdUsuarioAndOcultoClienteFalseOrderByFechaDesc(
+                usuarioActualService.obtener().getIdUsuario()).stream().map(this::aResponse).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<PedidoResponseDTO> misPedidosOcultos() {
+        return pedidoRepository.findByUsuario_IdUsuarioAndOcultoClienteTrueOrderByFechaDesc(
+                usuarioActualService.obtener().getIdUsuario()).stream().map(this::aResponse).toList();
+    }
+
+    @Transactional
+    public PedidoResponseDTO cambiarVisibilidadPropia(Integer id, boolean oculto) {
+        Pedido pedido = buscarEntidad(id);
+        if (!pedido.getUsuario().getIdUsuario().equals(usuarioActualService.obtener().getIdUsuario())) {
+            throw new RecursoNoEncontradoException("Pedido no encontrado.");
+        }
+        pedido.setOcultoCliente(oculto);
+        return aResponse(pedidoRepository.save(pedido));
     }
 
     @Transactional(readOnly = true)
@@ -77,8 +94,11 @@ public class PedidoService {
         Pago pago = pedido.getPago();
         PagoResponseDTO pagoResponse = pago == null ? null : new PagoResponseDTO(pago.getIdPago(), pago.getMetodoPago().getCodigo(),
                 pago.getEstado(), pago.getReferencia(), pago.getComprobante(), pago.getFecha());
-        return new PedidoResponseDTO(pedido.getIdPedido(), pedido.getUsuario().getIdUsuario(), pedido.getUsuario().getNombre(), pedido.getUsuario().getCorreo(),
-                pedido.getFecha(), pedido.getEstado(), pedido.getTotal(),
+        int numeroPedidoCliente = Math.toIntExact(pedidoRepository.countByUsuario_IdUsuarioAndIdPedidoLessThanEqual(
+                pedido.getUsuario().getIdUsuario(), pedido.getIdPedido()));
+        return new PedidoResponseDTO(pedido.getIdPedido(), numeroPedidoCliente,
+                pedido.getUsuario().getIdUsuario(), pedido.getUsuario().getNombre(), pedido.getUsuario().getCorreo(),
+                pedido.getFecha(), pedido.getEstado(), pedido.getTotal(), pedido.isOcultoCliente(),
                 pedido.getNombreReceptor(), pedido.getTelefonoEntrega(), pedido.getDireccionEntrega(),
                 pedido.getCiudadEntrega(), pedido.getBarrioEntrega(), pedido.getObservacionesEntrega(),
                 detalles, pagoResponse);

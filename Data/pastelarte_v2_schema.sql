@@ -65,6 +65,7 @@ CREATE TABLE IF NOT EXISTS pedido (
   fecha DATETIME NOT NULL,
   estado VARCHAR(30) NOT NULL,
   total DECIMAL(12,2) NOT NULL,
+  oculto_cliente BOOLEAN NOT NULL DEFAULT FALSE,
   nombre_receptor VARCHAR(120) NOT NULL,
   telefono_entrega VARCHAR(30) NOT NULL,
   direccion_entrega VARCHAR(255) NOT NULL,

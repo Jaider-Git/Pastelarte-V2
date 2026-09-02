@@ -1,6 +1,6 @@
 # Frontend
-Fronted/node_modules/
-Fronted/dist/
+Frontend/node_modules/
+Frontend/dist/
 
 # Backend
 Backend/target/

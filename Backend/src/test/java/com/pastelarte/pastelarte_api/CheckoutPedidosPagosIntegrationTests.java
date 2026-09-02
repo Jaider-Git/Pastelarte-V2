@@ -117,6 +117,85 @@ class CheckoutPedidosPagosIntegrationTests {
         mockMvc.perform(get("/api/pedidos/mis-pedidos").header("Authorization", bearer(propietario))).andExpect(status().isOk()).andExpect(jsonPath("$[0].idPedido").value(idPedido));
     }
 
+    @Test void clienteOcultaYRestauraSoloPedidosPropiosSinAfectarAdministracion() throws Exception {
+        Usuario propietario = usuario("ocultar@example.com", RolNombre.CLIENTE);
+        Usuario ajeno = usuario("ajeno-ocultar@example.com", RolNombre.CLIENTE);
+        Usuario admin = usuario("admin-ocultar@example.com", RolNombre.ADMIN);
+        Producto producto = producto(EstadoProducto.ACTIVO);
+        int idOculto = crearCheckout(propietario, producto, null, "EFECTIVO").get("idPedido").asInt();
+        int idVisible = crearCheckout(propietario, producto, null, "EFECTIVO").get("idPedido").asInt();
+
+        mockMvc.perform(patch("/api/pedidos/{id}/ocultar", idOculto).header("Authorization", bearer(ajeno)))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(patch("/api/pedidos/{id}/ocultar", idOculto).header("Authorization", bearer(admin)))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(patch("/api/pedidos/{id}/ocultar", idOculto).header("Authorization", bearer(propietario)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.ocultoCliente").value(true));
+
+        mockMvc.perform(get("/api/pedidos/mis-pedidos").header("Authorization", bearer(propietario)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].idPedido", org.hamcrest.Matchers.hasItem(idVisible)))
+                .andExpect(jsonPath("$[*].idPedido", org.hamcrest.Matchers.not(org.hamcrest.Matchers.hasItem(idOculto))));
+        mockMvc.perform(get("/api/pedidos/mis-pedidos/ocultos").header("Authorization", bearer(propietario)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].idPedido", org.hamcrest.Matchers.hasItem(idOculto)));
+        mockMvc.perform(get("/api/admin/pedidos").header("Authorization", bearer(admin)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].idPedido", org.hamcrest.Matchers.hasItem(idOculto)));
+
+        mockMvc.perform(patch("/api/pedidos/{id}/mostrar", idOculto).header("Authorization", bearer(propietario)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.ocultoCliente").value(false));
+        mockMvc.perform(get("/api/pedidos/mis-pedidos").header("Authorization", bearer(propietario)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].idPedido", org.hamcrest.Matchers.hasItem(idOculto)));
+        mockMvc.perform(get("/api/pedidos/mis-pedidos/ocultos").header("Authorization", bearer(propietario)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", org.hamcrest.Matchers.hasSize(0)));
+    }
+
+    @Test void numeracionVisibleEsIndependientePorClienteYPermaneceEstable() throws Exception {
+        Usuario clienteA = usuario("numero-a@example.com", RolNombre.CLIENTE);
+        Usuario clienteB = usuario("numero-b@example.com", RolNombre.CLIENTE);
+        Usuario admin = usuario("numero-admin@example.com", RolNombre.ADMIN);
+        Producto producto = producto(EstadoProducto.ACTIVO);
+
+        JsonNode pedidoA1 = crearCheckout(clienteA, producto, null, "EFECTIVO");
+        JsonNode pedidoB1 = crearCheckout(clienteB, producto, null, "EFECTIVO");
+        JsonNode pedidoA2 = crearCheckout(clienteA, producto, null, "EFECTIVO");
+        int idA1 = pedidoA1.get("idPedido").asInt();
+        int idB1 = pedidoB1.get("idPedido").asInt();
+        int idA2 = pedidoA2.get("idPedido").asInt();
+
+        assertThat(pedidoA1.get("numeroPedidoCliente").asInt()).isEqualTo(1);
+        assertThat(pedidoA2.get("numeroPedidoCliente").asInt()).isEqualTo(2);
+        assertThat(pedidoB1.get("numeroPedidoCliente").asInt()).isEqualTo(1);
+        assertThat(idB1).isNotEqualTo(pedidoB1.get("numeroPedidoCliente").asInt());
+
+        mockMvc.perform(patch("/api/pedidos/{id}/ocultar", idA1).header("Authorization", bearer(clienteA)))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.numeroPedidoCliente").value(1));
+        mockMvc.perform(get("/api/pedidos/mis-pedidos").header("Authorization", bearer(clienteA)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].idPedido").value(idA2))
+                .andExpect(jsonPath("$[0].numeroPedidoCliente").value(2));
+        mockMvc.perform(get("/api/pedidos/mis-pedidos/ocultos").header("Authorization", bearer(clienteA)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].idPedido").value(idA1))
+                .andExpect(jsonPath("$[0].numeroPedidoCliente").value(1));
+
+        mockMvc.perform(patch("/api/pedidos/{id}/mostrar", idA1).header("Authorization", bearer(clienteA)))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.numeroPedidoCliente").value(1));
+        mockMvc.perform(get("/api/pedidos/{id}", idA2).header("Authorization", bearer(clienteA)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.idPedido").value(idA2))
+                .andExpect(jsonPath("$.numeroPedidoCliente").value(2));
+        mockMvc.perform(get("/api/admin/pedidos").header("Authorization", bearer(admin)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[?(@.idPedido == " + idA2 + ")].numeroPedidoCliente",
+                        org.hamcrest.Matchers.contains(2)));
+    }
+
     @Test void aprobarYRechazarNequiActualizanEstadosCorrectamente() throws Exception {
         Usuario cliente = usuario("cliente@example.com", RolNombre.CLIENTE); Usuario admin = usuario("admin@example.com", RolNombre.ADMIN); Producto producto = producto(EstadoProducto.ACTIVO);
         JsonNode creado = crearCheckout(cliente, producto, null, "NEQUI"); int pagoId = creado.get("pago").get("idPago").asInt(); int pedidoId = creado.get("idPedido").asInt();
